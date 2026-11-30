@@ -42,6 +42,30 @@ function drawPixels(){
 drawPixels();
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawPixels,150)});
 
+/* Açılış: isim harf harf yerine oturur; tıklama/tuş ile atlanır */
+if(root.classList.contains('intro')){
+  var h1=document.querySelector('.hero h1'),done=false,timer;
+  var finish=function(){
+    if(done)return;done=true;clearInterval(timer);
+    if(h1)h1.textContent=h1.getAttribute('data-text');
+    root.classList.add('intro-skip');
+    window.dispatchEvent(new Event('ocs:intro-skip'));
+    ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){window.removeEventListener(t,finish)});
+  };
+  if(h1){
+    var text=h1.textContent,gl='█▓▒░#%01',t0=performance.now(),dur=650;
+    h1.setAttribute('data-text',text);h1.setAttribute('aria-label',text);
+    timer=setInterval(function(){
+      var k=(performance.now()-t0)/dur,out='';
+      for(var j=0;j<text.length;j++){var c=text[j];out+=(c===' '||j<text.length*k)?c:gl[Math.floor(Math.random()*gl.length)]}
+      h1.textContent=out;
+      if(k>=1){clearInterval(timer);h1.textContent=text}
+    },40);
+  }
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){window.addEventListener(t,finish,{passive:true})});
+  setTimeout(function(){['pointerdown','keydown','wheel','touchstart'].forEach(function(t){window.removeEventListener(t,finish)})},2200);
+}
+
 /* Dönen vurgu kelimesi */
 var word=document.getElementById('word'),said=document.getElementById('wordSr');
 if(word){

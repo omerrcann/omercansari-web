@@ -7,8 +7,10 @@ const box = document.getElementById('c3d');
 const svg = document.getElementById('chart');
 const eq = document.getElementById('eq');
 const hint = document.getElementById('c3dHint');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ?intro ile açılış zorla oynatılıyorsa (demo) hareket azaltma tercihi yok sayılır
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('intro-force');
 const coarse = matchMedia('(pointer: coarse)').matches;
+const intro = document.documentElement.classList.contains('intro');
 
 const PX = 3;          // bir "piksel" kaç ekran pikseli
 const MAXN = 64;       // en fazla nokta
@@ -78,11 +80,20 @@ function init() {
   const gridGeo = new THREE.BufferGeometry();
   gridGeo.setAttribute('position', new THREE.Float32BufferAttribute(g, 3));
   scene.add(new THREE.LineSegments(gridGeo, mGrid));
+  const gridVerts = g.length / 3;
 
-  const axis = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mAxis); m.position.set(x, y, z); scene.add(m); };
-  axis(2 * HALF + .3, .15, .15, 0, 0, HALF + .15);      // x
-  axis(.15, .15, 2 * HALF + .3, -HALF - .15, 0, 0);     // y
-  axis(.15, 5.2, .15, -HALF - .15, 2.6, HALF + .15);    // z (yükseklik)
+  // eksenler köşeden büyüyebilsin diye geometri başlangıç noktasına kaydırıldı
+  const axes = [];
+  const axis = (w, h, d, x, y, z, key) => {
+    const geo = new THREE.BoxGeometry(w, h, d);
+    geo.translate(key === 'x' ? w / 2 : 0, key === 'y' ? h / 2 : 0, key === 'z' ? -d / 2 : 0);
+    const m = new THREE.Mesh(geo, mAxis); m.position.set(x, y, z); m.userData.key = key;
+    scene.add(m); axes.push(m);
+  };
+  const c0 = -HALF - .15, c1 = HALF + .15;                // ortak köşe
+  axis(2 * HALF + .3, .15, .15, c0, 0, c1, 'x');          // x
+  axis(.15, .15, 2 * HALF + .3, c0, 0, c1, 'z');          // y (sahnede z)
+  axis(.15, 5.2, .15, c0, 0, c1, 'y');                    // z (yükseklik)
 
   /* --- Noktalar, düzlem karoları, artık çizgileri --- */
   const pts = new THREE.InstancedMesh(new THREE.BoxGeometry(.34, .34, .34), mInk, MAXN);
@@ -99,6 +110,8 @@ function init() {
 
   /* --- Veri ve en küçük kareler --- */
   let data = [], coef = [2, 0, 0], from = [2, 0, 0], target = [2, 0, 0], t0 = 0, born = 0;
+  let introStart = performance.now();
+  if (document.documentElement.classList.contains('intro-skip')) introStart -= 1e5;   // kütüphane yüklenmeden atlandıysa
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 
   function sample() {
@@ -137,8 +150,15 @@ function init() {
     eq.textContent = 'z = ' + c[0].toFixed(2) + fmt(c[1], 'x') + fmt(c[2], 'y') + ' · n = ' + data.length + ' · R² = ' + (1 - ssr / sst).toFixed(2);
   }
 
-  function refit() {
-    from = coef.slice(); target = ols(); t0 = performance.now(); born = t0;
+  // İlk çizimde düzlem verinin ortalamasında düz başlar ve "oturur".
+  // Açılışta: ızgara (0,1-0,55 sn) → noktalar düşer (0,45 sn~) → düzlem uyar (~1,1 sn).
+  function refit(first) {
+    const now = performance.now();
+    const mean = data.reduce((s, d) => s + d[2], 0) / data.length;
+    from = first ? [mean, 0, 0] : coef.slice();
+    target = ols();
+    born = first && intro ? introStart + 450 : now;
+    t0 = born + data.length * 10 + 250;
     if (reduce) coef = target.slice();
     caption(target);
   }
@@ -146,15 +166,24 @@ function init() {
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3();
   const ease = t => 1 - Math.pow(1 - t, 3);
 
-  function update(now) {
-    // katsayıları yumuşakça yeni değere taşı
-    const k = reduce ? 1 : Math.min(1, (now - t0) / 900);
-    coef = from.map((v, i) => v + (target[i] - v) * ease(k));
+  const clamp = v => Math.min(1, Math.max(0, v));
 
-    // noktalar sırayla belirir
+  function update(now) {
+    // açılış: ızgara çizgileri ve eksenler köşeden büyür
+    const gp = reduce || !intro ? 1 : ease(clamp((now - introStart - 100) / 450));
+    gridGeo.setDrawRange(0, 2 * Math.round(gridVerts / 2 * gp));
+    axes.forEach(m => m.scale.set(1, 1, 1)[m.userData.key] = Math.max(gp, 1e-4));
+
+    // katsayıları yumuşakça yeni değere taşı (düzlem noktalara oturur)
+    const k = reduce ? 1 : clamp((now - t0) / 750);
+    coef = from.map((v, i) => v + (target[i] - v) * ease(k));
+    mAcc.opacity = reduce ? .72 : .72 * clamp((now - t0) / 300);
+    tiles.visible = mAcc.opacity > 0;
+
+    // noktalar sırayla yukarıdan düşer
     data.forEach(([x, y, z], i) => {
-      const s = reduce ? 1 : ease(Math.min(1, Math.max(0, (now - born - i * 18) / 300)));
-      M.compose(P.set(x, z, y), Q, S.setScalar(s || 1e-4));
+      const p = reduce ? 1 : clamp((now - born - i * 10) / 380);
+      M.compose(P.set(x, z + (1 - ease(p)) * 5.5, y), Q, S.setScalar(p > 0 ? 1 : 1e-4));
       pts.setMatrixAt(i, M);
     });
     pts.count = data.length;
@@ -173,7 +202,7 @@ function init() {
     // artıklar: noktadan düzleme dikey çizgi
     const a = resGeo.attributes.position.array;
     data.forEach(([x, y, z], i) => { a.set([x, z, y, x, plane(coef, x, y), y], i * 6); });
-    resGeo.setDrawRange(0, data.length * 2);
+    resGeo.setDrawRange(0, reduce || now >= t0 ? data.length * 2 : 0);
     resGeo.attributes.position.needsUpdate = true;
   }
 
@@ -205,9 +234,15 @@ function init() {
   old.replaceWith(btn);
   btn.addEventListener('click', () => { sample(); refit(); });
 
+  // açılış atlanırsa her şeyi son hâline getir
+  window.addEventListener('ocs:intro-skip', () => {
+    const past = performance.now() - 1e5;
+    introStart = past; born = past; t0 = past;
+  });
+
   new ResizeObserver(resize).observe(box);
   resize();
   sample();
-  refit();
+  refit(true);
   renderer.setAnimationLoop(frame);
 }
