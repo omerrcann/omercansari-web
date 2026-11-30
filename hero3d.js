@@ -8,7 +8,9 @@ const svg = document.getElementById('chart');
 const eq = document.getElementById('eq');
 const hint = document.getElementById('c3dHint');
 // ?intro ile açılış zorla oynatılıyorsa (demo) hareket azaltma tercihi yok sayılır
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('intro-force');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// açılış animasyonu oynarken sahnenin kurulma animasyonu da oynar; sürekli dönme ise tercihe uyar
+const reduce = reduceMotion && !document.documentElement.classList.contains('intro-force');
 const coarse = matchMedia('(pointer: coarse)').matches;
 const intro = document.documentElement.classList.contains('intro');
 
@@ -45,7 +47,7 @@ function init() {
   controls.enableDamping = true;
   controls.minPolarAngle = 0.55;
   controls.maxPolarAngle = 1.4;
-  controls.autoRotate = !reduce;
+  controls.autoRotate = !reduceMotion;
   controls.autoRotateSpeed = 0.9;
   if (coarse) {             // dokunmatikte sayfa kaydırmayı engellemesin
     controls.enableRotate = false;

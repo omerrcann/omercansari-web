@@ -19,12 +19,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800&family=Anonymous+Pro:wght@400;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{var s=localStorage.getItem('ocs-theme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s)}catch(e){}
-(function(){var d=document.documentElement,force=/[?&]intro(=|&|$)/.test(location.search),seen=false;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!force)return;
-try{seen=sessionStorage.getItem('ocs-intro')==='1';sessionStorage.setItem('ocs-intro','1')}catch(e){}
-if(force||!seen)d.classList.add('intro');if(force)d.classList.add('intro-force')})();</script>
+/* Açılış animasyonu: site dışarıdan açıldığında (adres çubuğu, link, yenileme) oynar;
+   sitenin kendi sayfaları arasında gezinirken (ör. projeler → ana sayfa) oynamaz. */
+(function(){var d=document.documentElement,inside=false;
+try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin&&!/[?&]intro(=|&|$)/.test(location.search)}catch(e){}
+if(!inside){d.classList.add('intro');d.classList.add('intro-force')}})();</script>
 </head>
 <body>
 <header class="top">
@@ -148,9 +149,9 @@ if(force||!seen)d.classList.add('intro');if(force)d.classList.add('intro-force')
 </div>
 </footer>
 
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="hero3d.js?v=3"></script>
+<script type="module" src="hero3d.js?v=4"></script>
 <script>
 (function(){
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
