@@ -1,243 +1,207 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ÖMER CAN SARI | Portfolio</title>
+<title>Ömer Can Sarı | Portfolyo</title>
+<meta name="description" content="İstatistik ve Bilgisayar Bilimleri mezunu Ömer Can Sarı'nın portfolyosu: veri analizi, makine öğrenmesi ve yazılım projeleri.">
+<meta name="theme-color" content="#0C0B0A">
+<link rel="canonical" href="https://omercansari.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ömer Can Sarı">
+<meta property="og:title" content="Ömer Can Sarı | Portfolyo">
+<meta property="og:description" content="İstatistik ve Bilgisayar Bilimleri mezunu Ömer Can Sarı'nın portfolyosu: veri analizi, makine öğrenmesi ve yazılım projeleri.">
+<meta property="og:url" content="https://omercansari.com.tr/">
+<meta property="og:image" content="https://omercansari.com.tr/images/profil.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#E4ECEE;--panel:#F3F7F8;--ink:#0B1F24;--muted:#4C6168;--line:#B7C7CB;--accent:#D9480F;--accent-ink:#FFFFFF;--wave:#0B1F24;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1A1F;--panel:#10272E;--ink:#EFE8D3;--muted:#93ABB1;--line:#24424B;--accent:#FFB547;--accent-ink:#0A1A1F;--wave:#FFB547;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0A1A1F;--panel:#10272E;--ink:#EFE8D3;--muted:#93ABB1;--line:#24424B;--accent:#FFB547;--accent-ink:#0A1A1F;--wave:#FFB547;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 'Instrument Sans',system-ui,sans-serif;transition:background .3s,color .3s}
-h1,h2,h3,.disp{font-family:'Unbounded','Arial Black',sans-serif}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;max-width:1240px;margin:0 auto}
-aside{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:32px 24px;border-right:1px solid var(--line)}
-.brand{font:800 1.1rem/1.1 'Unbounded',sans-serif;text-decoration:none;display:block;margin-bottom:36px}
-aside nav{display:flex;flex-direction:column;gap:2px}
-aside nav a{text-decoration:none;padding:8px 12px;margin:0 -12px;border-radius:8px;font-weight:500;color:var(--muted)}
-aside nav a:hover,aside nav a.on{color:var(--ink);background:var(--panel)}
-aside nav a.on{box-shadow:inset 3px 0 var(--accent)}
-.theme{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 .9rem 'Instrument Sans',sans-serif;cursor:pointer;width:100%}
-.theme .knob{width:34px;height:18px;border-radius:99px;background:var(--line);position:relative;flex:none}
-.theme .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:transform .25s}
-:root[data-mode="dark"] .theme .knob::after{transform:translateX(16px)}
-main{min-width:0;width:100%;max-width:980px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:36px;padding:56px 0}
-.hero-top{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
-.hero-txt{display:flex;flex-direction:column;gap:24px}
-.photo{width:100%;max-width:400px;aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--line);justify-self:end;display:block}
-.live{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--muted)}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.2}}
-h1{font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:.95;font-weight:800;letter-spacing:-.04em;margin:0}
-.sub{font:500 1.3rem 'Instrument Sans',sans-serif;color:var(--muted);margin:0}
-.plot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px}
-.plot svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
-.plot p{margin:8px 2px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;font-size:.9rem;color:var(--muted)}
-.plot button{font:600 .85rem 'Instrument Sans',sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:3px 14px;cursor:pointer}
-.plot button:hover{background:var(--bg)}
-#fit{stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.6s .4s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-section{padding:80px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 36px;font-weight:800;letter-spacing:-.02em}
-.about p{max-width:66ch;margin:0;font-size:1.15rem}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.chips li{padding:10px 20px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-weight:600}
-.chips li:hover{border-color:var(--accent)}
-.rows{display:grid;gap:0;margin:0}
-.row{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.row:first-child{border-top:1px solid var(--line)}
-.row dt{color:var(--accent);font-weight:600}
-.row dd{margin:0}
-.row b{display:block;font-size:1.15rem;font-weight:600}
-.row span{color:var(--muted)}
-.row ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
-.row li{margin-bottom:5px}
-.me{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin:0 0 24px}
-.shot{display:block;width:100%;max-width:320px;height:150px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-top:18px}
-.grp{font:500 .95rem 'Instrument Sans',sans-serif;color:var(--muted);margin:40px 0 14px}
-.grp:first-of-type{margin-top:0}
-.proj{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;padding:32px 0;border-bottom:1px solid var(--line)}
-.proj:first-of-type{border-top:1px solid var(--line)}
-.proj h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
-.tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.8rem;padding:3px 12px;border-radius:99px}
-.proj p{margin:0 0 14px}
-.tech{color:var(--muted);font-weight:500}
-.btn{display:inline-block;margin-top:32px;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:13px 28px;border-radius:99px;text-decoration:none}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);margin-top:0}
-.ref{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.ref h3{font-size:1.2rem;margin:0 0 8px}
-.ref p{margin:0}
-.big{font:800 clamp(1.7rem,4.5vw,3.2rem)/1.08 'Unbounded',sans-serif;letter-spacing:-.03em;margin:0 0 32px;max-width:15ch}
-.links{display:flex;gap:12px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.95rem}
-@media(max-width:860px){
-.layout{grid-template-columns:1fr}
-aside{position:sticky;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);z-index:5}
-.brand{display:none}
-aside nav{flex-direction:row;overflow-x:auto;flex:1;scrollbar-width:none}
-aside nav a{margin:0;white-space:nowrap;padding:6px 12px}
-.theme{width:auto;padding:8px;flex:none}.theme .lbl{display:none}
-.hero{min-height:auto;padding:40px 0}
-.hero-top{grid-template-columns:1fr}.photo{justify-self:start;max-width:320px}
-.row,.proj{grid-template-columns:1fr;gap:6px}
-}
-@media(prefers-reduced-motion:reduce){#fit{animation:none;stroke-dashoffset:0}.live i{animation:none}html{scroll-behavior:auto}}
-.letter{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.lh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.lh h3{margin:0;font-size:1.1rem}
-.letter object{display:block;width:100%;height:640px;border-radius:8px;background:var(--bg)}.letter object p{padding:24px;margin:0}
-.btn.sm{padding:9px 20px;margin-top:0;font-size:.95rem}
-.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.rc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:4px}
-.rc h3{font-size:1.1rem;margin:0 0 4px}.rc .org{color:var(--muted);margin:0 0 10px}
-.rc a:not(.btn){display:block;color:var(--accent);font-weight:600;text-decoration:none;word-break:break-all}
-.rc a:not(.btn):hover{text-decoration:underline}.rc .btn{align-self:flex-start;margin-top:14px}
-.ph{font:800 clamp(2.2rem,6vw,4.2rem)/1 'Unbounded',sans-serif;letter-spacing:-.04em;margin:0 0 12px}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px;padding-bottom:40px}
-.pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.pcard img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);display:block;background:var(--bg)}
-.pbody{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
-.pbody h3{font-size:1.4rem;margin:0;font-weight:800;letter-spacing:-.02em}.pbody p{margin:0}
-.pbody .tech{margin-top:auto}.pbody .btn{align-self:flex-start}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800&family=Anonymous+Pro:wght@400;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var s=localStorage.getItem('ocs-theme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s)}catch(e){}</script>
 </head>
 <body>
-<div class="layout">
-<aside>
-<div>
-<a class="brand" href="#home">Ö.C.S</a>
-<nav aria-label="Ana menü">
-<a href="#home">Ana sayfa</a><a href="#about">Hakkımda</a><a href="#skills">Yetenekler</a><a href="#resume">Özgeçmiş</a><a href="#projects">Projeler</a><a href="#references">Referanslar</a><a href="#contact">İletişim</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="Ömer Can Sarı, ana sayfa">ÖCS</a>
+<div class="tools">
+<button class="ibtn" id="theme" type="button" aria-label="Açık/koyu temayı değiştir">
+<svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="1" width="6" height="2"/><rect x="3" y="3" width="4" height="2"/><rect x="1" y="5" width="4" height="6"/><rect x="3" y="11" width="4" height="2"/><rect x="5" y="13" width="7" height="2"/><rect x="11" y="11" width="3" height="2"/><rect x="13" y="9" width="2" height="2"/></svg>
+<svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><rect x="7" y="0" width="2" height="3"/><rect x="7" y="13" width="2" height="3"/><rect x="0" y="7" width="3" height="2"/><rect x="13" y="7" width="3" height="2"/><rect x="2" y="2" width="2" height="2"/><rect x="12" y="2" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg>
+</button>
+<button class="ibtn" id="menuBtn" type="button" aria-label="Menü" aria-controls="menu" aria-expanded="false">
+<svg class="bars" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="2"/><rect x="1" y="7" width="14" height="2"/><rect x="1" y="11" width="14" height="2"/></svg>
+<svg class="x" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="6" y="6" width="4" height="4"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="12" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/></svg>
+</button>
+</div>
+</div>
+</header>
+<nav class="menu" id="menu" aria-label="Ana menü">
+<a class="px" href="#projeler">projeler</a><a class="px" href="#hakkimda">hakkımda</a><a class="px" href="#yetenekler">yetenekler</a><a class="px" href="#ozgecmis">özgeçmiş</a><a class="px" href="#referanslar">referanslar</a><a class="px" href="#iletisim">iletişim</a>
 </nav>
-</div>
-<button class="theme" id="theme" type="button" aria-label="Açık/koyu temayı değiştir"><span class="knob"></span><span class="lbl" id="tlabel">Koyu tema</span></button>
-</aside>
 
-<main>
-<div class="hero" id="home">
-<div class="hero-top">
-<div class="hero-txt">
-<p class="live"><i></i>SYSTEM STATUS: ONLINE</p>
-<h1>ÖMER<br>CAN SARI</h1>
-<p class="sub">İstatistik &amp; Bilgisayar Bilimleri</p>
+<main id="top">
+<section class="wrap hero">
+<div>
+<h1>Ömer Can Sarı</h1>
+<p class="role">İstatistik &amp; Bilgisayar Bilimleri</p>
+<p class="say">Veriyi daha <span class="word px" id="word" data-words="ANLAMLI,ÖLÇÜLEBİLİR,OTOMATİK,GÖRÜNÜR,AKILLI" aria-hidden="true">ANLAMLI</span><span class="sr-only" id="wordSr">anlamlı</span> hale getiren modeller ve yazılımlar geliştiriyorum.</p>
 </div>
-<img class="photo" src="images/profil.jpg" alt="Ömer Can Sarı" onerror="this.remove()">
-</div>
-<div class="plot">
-<svg id="chart" viewBox="0 0 600 240" role="img" aria-label="Noktalara uyan regresyon doğrusu. Yeni nokta eklemek için tıklayın."></svg>
-<p><span id="eq">y = ax + b</span><button id="reset" type="button">Sıfırla</button></p>
-</div>
-</div>
-
-<section id="about" class="about">
-<h2>Hakkımda</h2>
-<p>Merhaba, ben Ömer Can Sarı. İstatistik ve Bilgisayar Bilimleri mezunuyum. Veriyi anlamlı kararlara, fikirleri çalışan yazılıma dönüştürmeyi seviyorum. Python ve SQL ile veri işleme ve makine öğrenmesi, web geliştirme ve görüntü işleme gibi farklı alanlarda projeler geliştirdim. Staj ve iş deneyimlerimde veri analizi, otomatik raporlama, teknik destek ve yazılım geliştirme süreçlerinde görev aldım. Analitik düşünce yapımı ve disiplinli çalışma alışkanlığımı, teknolojiyi ve veriyi merkeze alan, takım içi iletişimin güçlü olduğu bir ortamda değerlendirmek istiyorum.</p>
+<figure class="chart">
+<div class="c3d" id="c3d" role="img" aria-label="Üç boyutlu regresyon: voksel noktalara uyan düzlem ve artıklar. Sürükleyerek döndürebilirsiniz." hidden><span class="c3d-hint" id="c3dHint">↻ Sürükle, döndür</span></div>
+<svg id="chart" viewBox="0 0 600 260" role="img" aria-label="Piksel noktalara uyan regresyon doğrusu. Yeni nokta eklemek için grafiğe tıklayın."></svg>
+<figcaption class="cap"><span id="eq">y = ax + b</span><button id="reset" type="button" class="px">Sıfırla</button></figcaption>
+</figure>
 </section>
 
-<section id="skills">
-<h2>Yetenekler</h2>
-<p class="grp">Teknik</p><ul class="chips"><li>Python</li><li>SQL</li><li>C++</li><li>R</li><li>SPSS</li><li>Veri &amp; İstatistiksel Analiz</li><li>Git &amp; GitHub</li><li>MS Office</li><li>Django &amp; Web Geliştirme</li><li>Makine Öğrenmesi</li><li>Görüntü İşleme &amp; Edge AI</li></ul><p 
-</section>
-
-<section id="resume">
-<h2>Eğitim &amp; Deneyim</h2>
-<p class="grp">Eğitim</p>
-<dl class="rows">
-<div class="row"><dt>2022 - 2026</dt><dd><b>Karadeniz Teknik Üniversitesi</b><span>İstatistik ve Bilgisayar Bilimleri (Lisans)</span></dd></div>
-<div class="row"><dt>2018 - 2020</dt><dd><b>Hazar Koleji Anadolu Lisesi</b><span>Lise Eğitimi</span></dd></div>
-<div class="row"><dt>2016 - 2018</dt><dd><b>Bahçeşehir Atatürk Anadolu Lisesi</b><span>Lise Eğitimi</span></dd></div>
-</dl>
-<p class="grp">Deneyim</p>
-<dl class="rows">
-<div class="row"><dt>2026 - Devam Ediyor</dt><dd><b>Software &amp; AI Engineering Intern</b><span>Revor Tech</span><ul><li>Yazılım geliştirme süreçlerine doğrudan teknik destek sağlandı.</li><li>Şirketin yazılım çözümlerinin potansiyel müşterilere tanıtılması, teknik demoların gerçekleştirilmesi ve B2B satış operasyonlarının uçtan uca yürütülmesinde aktif rol alındı.</li></ul></dd></div>
-<div class="row"><dt>Kasım 2025 - Haziran 2026</dt><dd><b>Öğrenci Asistan (IT Destek Elemanı)</b><span>Karadeniz Teknik Üniversitesi (İŞKUR)</span><ul><li>Akademik ve idari personelin donanım, yazılım ve ağ altyapısı sorunlarına proaktif teknik destek sağlandı.</li><li>Sistemlerde meydana gelen arızalar hızlıca tespit edilip, eğitim operasyonlarının kesintisiz devam etmesi güvence altına alındı.</li></ul></dd></div>
-<div class="row"><dt>Ağustos 2025</dt><dd><b>Bilgi Teknolojileri Stajyeri</b><span>TNCGROUP</span><ul><li>Python kullanılarak şirket verilerinin işlenmesi, analiz edilmesi ve makine öğrenmesi modellemeleri için hazırlanması süreçlerinde görev alındı.</li><li>Veri odaklı karar mekanizmaları için otomatik raporlama sistemleri geliştirildi ve yazılım ekibinin veri bilimi tabanlı teknik operasyonlarına destek sağlandı.</li></ul></dd></div>
-</dl>
-</section>
-
-<section id="projects">
-<h2>Öne Çıkan Projeler</h2>
-<article class="proj">
-<div><span class="tag">YAPAY ZEKA</span><h3 style="margin-top:14px">CineScope</h3><img class="shot" src="images/cinescope.png" alt="CineScope" onerror="this.remove()"></div>
-<div><p>Veri bilimi algoritmaları ve Cosine Similarity kullanarak geliştirilmiş, kullanıcının izleme geçmişine dayalı kişiselleştirilmiş film öneri sistemi.</p><p class="tech">Teknolojiler: Python, Pandas, Scikit-Learn</p><a class="btn ghost sm" href="https://github.com/omerrcann/CineScope" target="_blank" rel="noopener">GitHub</a></div>
+<section class="hs" id="projeler" aria-label="Seçili projeler">
+<div class="hs-sticky">
+<div class="hs-head"><p class="lbl"><b>01</b> / Seçili projeler</p><p class="lbl hint" aria-hidden="true"><b class="hs-num" id="hsNum">01</b> / 05</p></div>
+<div class="hs-track" id="track">
+<article class="card">
+<div class="media"><img src="images/cinescope.webp" width="1000" height="438" alt="CineScope film öneri sistemi ekran görüntüsü"></div>
+<div class="meta"><div><span class="tag">Yapay zeka</span><h3>İzleme geçmişinden kişisel film önerileri</h3></div>
+<div><p>CineScope: Cosine Similarity ve veri bilimi algoritmalarıyla, kullanıcının izleme geçmişine göre kişiselleştirilmiş film öneren sistem.</p><p class="tech">Python · Pandas · Scikit-Learn</p><a class="go" lang="en" href="https://github.com/omerrcann/CineScope" target="_blank" rel="noopener">GitHub</a></div></div>
 </article>
-<article class="proj">
-<div><span class="tag">GÖMÜLÜ SİSTEM / CV</span><h3 style="margin-top:14px">Akıllı Gözlük</h3><img class="shot" src="images/g%C3%B6r%C3%BCnt%C3%BC.png" alt="Akıllı Gözlük" onerror="this.remove()"></div>
-<div><p>TinyML tabanlı taşınabilir akıllı gözlük ile gerçek zamanlı engel tespiti ve sesli rehberlik sağlayan donanım ve yazılım projesi.</p><p class="tech">Teknolojiler: Raspberry Pi, YOLOv8, Python</p></div>
+<article class="card">
+<div class="media"><img src="images/akilli-gozluk.webp" width="1000" height="1400" alt="Akıllı gözlük prototipi" class="center"></div>
+<div class="meta"><div><span class="tag">Gömülü sistem / CV</span><h3>Gerçek zamanlı engel tespiti yapan akıllı gözlük</h3></div>
+<div><p>Akıllı Gözlük: TinyML tabanlı, taşınabilir bir gözlükle engelleri anında tespit edip sesli rehberlik sağlayan donanım ve yazılım projesi.</p><p class="tech">Raspberry Pi · YOLOv8 · Python</p></div></div>
 </article>
-<a class="btn" href="projeler.html">Tüm projeleri gör</a>
+<article class="card">
+<div class="media"><img src="images/autoprice-predictor.webp" width="1000" height="321" alt="AutoPrice Predictor uygulaması"></div>
+<div class="meta"><div><span class="tag">Veri bilimi / ML</span><h3>Binlerce ilandan ikinci el araç fiyat tahmini</h3></div>
+<div><p>AutoPrice Predictor: Web scraping ile toplanan veriyi temizleyip Random Forest ile fiyat tahmini yapan, Streamlit üzerinde çalışan uçtan uca ML hattı.</p><p class="tech">Python · Selenium · Scikit-Learn · Streamlit</p><a class="go" lang="en" href="https://github.com/omerrcann/autoprice" target="_blank" rel="noopener">GitHub</a></div></div>
+</article>
+<article class="card">
+<div class="media"><img src="images/eticaret-canli.webp" width="1000" height="449" alt="E-Ticaret Operasyon Merkezi paneli"></div>
+<div class="meta"><div><span class="tag">Canlı veri hattı</span><h3>81 ile yayılan canlı satış simülasyonu</h3></div>
+<div><p>E-Ticaret Operasyon Merkezi: Arka planda sipariş üreten bir botla beslenen, anlık ciro ve sipariş yoğunluğunu Streamlit'te gösteren veri hattı.</p><p class="tech">Python · SQLAlchemy · Streamlit · Plotly</p><a class="go" lang="en" href="https://github.com/omerrcann/CanliETicaretDB" target="_blank" rel="noopener">GitHub</a></div></div>
+</article>
+<a class="card more px" href="projeler.html"><strong>10 proje</strong><span>Tümünü gör →</span></a>
+</div>
+<div class="hs-foot" aria-hidden="true"><div class="hs-bar"><i id="hsBar"></i></div></div>
+</div>
 </section>
 
-<section id="references">
-<h2>Referanslar</h2>
+<div class="wrap">
+<section class="blk" id="hakkimda">
+<p class="lbl"><b>02</b> / Hakkımda</p>
+<div class="about">
+<p>Merhaba, ben Ömer Can. İstatistik ve Bilgisayar Bilimleri mezunuyum. Veriyi anlamlı kararlara, fikirleri çalışan yazılıma dönüştürmeyi seviyorum. Python ve SQL ile veri işleme ve makine öğrenmesi, web geliştirme ve görüntü işleme gibi farklı alanlarda projeler geliştirdim. Staj ve iş deneyimlerimde veri analizi, otomatik raporlama, teknik destek ve yazılım geliştirme süreçlerinde görev aldım. Analitik düşünce yapımı ve disiplinli çalışma alışkanlığımı, teknolojiyi ve veriyi merkeze alan, takım içi iletişimin güçlü olduğu bir ortamda değerlendirmek istiyorum.</p>
+<img class="me px" src="images/profil.webp" width="800" height="814" alt="Ömer Can Sarı" loading="lazy">
+</div>
+</section>
+
+<section class="blk" id="yetenekler">
+<p class="lbl"><b>03</b> / Yetenekler</p>
+<ul class="chips"><li>Python</li><li>SQL</li><li>C++</li><li>R</li><li>SPSS</li><li>Veri &amp; İstatistiksel Analiz</li><li>Makine Öğrenmesi</li><li>Görüntü İşleme &amp; Edge AI</li><li>Django &amp; Web Geliştirme</li><li>Git &amp; GitHub</li><li>MS Office</li></ul>
+</section>
+
+<section class="blk" id="ozgecmis">
+<p class="lbl"><b>04</b> / Özgeçmiş</p>
+<div>
+<p class="lbl sub">Deneyim</p>
+<dl class="rows">
+<div class="row"><dt>2026 – Devam ediyor</dt><dd><b>Software &amp; AI Engineering Intern</b><span>Revor Tech</span><ul><li>Yazılım geliştirme süreçlerine doğrudan teknik destek sağlıyorum.</li><li>Şirketin yazılım çözümlerini potansiyel müşterilere tanıtıyor, teknik demolar gerçekleştiriyor ve B2B satış operasyonlarının uçtan uca yürütülmesinde aktif rol alıyorum.</li></ul></dd></div>
+<div class="row"><dt>Kasım 2025 – Haziran 2026</dt><dd><b>Öğrenci Asistan (IT Destek Elemanı)</b><span>Karadeniz Teknik Üniversitesi (İŞKUR)</span><ul><li>Akademik ve idari personelin donanım, yazılım ve ağ altyapısı sorunlarına proaktif teknik destek sağladım.</li><li>Sistemlerde meydana gelen arızaları hızlıca tespit ederek eğitim operasyonlarının kesintisiz devam etmesini güvence altına aldım.</li></ul></dd></div>
+<div class="row"><dt>Ağustos 2025</dt><dd><b>Bilgi Teknolojileri Stajyeri</b><span>TNCGROUP</span><ul><li>Python kullanarak şirket verilerinin işlenmesi, analiz edilmesi ve makine öğrenmesi modellemeleri için hazırlanması süreçlerinde görev aldım.</li><li>Veri odaklı karar mekanizmaları için otomatik raporlama sistemleri geliştirdim ve yazılım ekibinin veri bilimi tabanlı teknik operasyonlarına destek sağladım.</li></ul></dd></div>
+</dl>
+<p class="lbl sub">Eğitim</p>
+<dl class="rows">
+<div class="row"><dt>2022 – 2026</dt><dd><b>Karadeniz Teknik Üniversitesi</b><span>İstatistik ve Bilgisayar Bilimleri (Lisans)</span></dd></div>
+<div class="row"><dt>2018 – 2020</dt><dd><b>Hazar Koleji Anadolu Lisesi</b><span>Lise Eğitimi</span></dd></div>
+<div class="row"><dt>2016 – 2018</dt><dd><b>Bahçeşehir Atatürk Anadolu Lisesi</b><span>Lise Eğitimi</span></dd></div>
+</dl>
+</div>
+</section>
+
+<section class="blk" id="referanslar">
+<p class="lbl"><b>05</b> / Referanslar</p>
 <div class="refs">
-<div class="rc"><h3>Zekiye İrem Akıcı</h3><p class="org">Markalar Genel Koor. | TNCGROUP</p><a href="mailto:iremakici@tncgroup.info">iremakici@tncgroup.info</a><a class="btn ghost sm" href="documents/tnc_referans.pdf" target="_blank" rel="noopener">Referans mektubunu aç</a></div>
-<div class="rc"><h3>Dr. Öğr. Üyesi Özge Tezel</h3><p class="org">Akademisyen | KTÜ</p><a href="mailto:ozgetezel@ktu.edu.tr">ozgetezel@ktu.edu.tr</a></div>
-<div class="rc"><h3>Dr. Öğr. Üyesi Eda Özkul</h3><p class="org">Akademisyen | KTÜ</p><a href="mailto:edaozkul@ktu.edu.tr">edaozkul@ktu.edu.tr</a></div>
+<div class="rc"><h3>Zekiye İrem Akıcı</h3><p class="org">Markalar Genel Koor. · TNCGROUP</p><a href="mailto:iremakici@tncgroup.info">iremakici@tncgroup.info</a><a class="go" href="documents/tnc_referans.pdf" target="_blank" rel="noopener">Referans mektubu</a></div>
+<div class="rc"><h3>Dr. Öğr. Üyesi Özge Tezel</h3><p class="org">Akademisyen · KTÜ</p><a href="mailto:ozgetezel@ktu.edu.tr">ozgetezel@ktu.edu.tr</a></div>
+<div class="rc"><h3>Dr. Öğr. Üyesi Eda Özkul</h3><p class="org">Akademisyen · KTÜ</p><a href="mailto:edaozkul@ktu.edu.tr">edaozkul@ktu.edu.tr</a></div>
 </div>
 </section>
-
-<section id="contact">
-<h2>İletişim</h2>
-<p class="big">Frekansları açtım, sinyal bekliyorum.</p>
-<div class="links">
-<a class="btn" style="margin-top:0" href="mailto:sarmercan6@gmail.com" title="E-Posta Gönder">E-Posta</a>
-<a class="btn ghost" href="https://www.linkedin.com/in/ömercan28" title="LinkedIn Profili">LinkedIn</a>
-<a class="btn ghost" href="https://github.com/omerrcann" title="GitHub Profili">GitHub</a>
 </div>
-</section>
-<footer>© 2026 Ömer Can Sarı - Tüm Hakları Saklıdır.</footer>
 </main>
-</div>
 
+<footer class="foot" id="iletisim">
+<svg id="pixbg" aria-hidden="true"></svg>
+<div class="wrap">
+<div class="fbox">
+<div><p class="big">Frekansları açtım, sinyal bekliyorum.</p>
+<a class="mail px" href="mailto:sarmercan6@gmail.com"><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="2"/><rect x="1" y="3" width="2" height="10"/><rect x="13" y="3" width="2" height="10"/><rect x="1" y="11" width="14" height="2"/><rect x="4" y="5" width="2" height="2"/><rect x="6" y="7" width="4" height="2"/><rect x="10" y="5" width="2" height="2"/></svg></i><span lang="en">sarmercan6@gmail.com</span></a></div>
+<div class="fcol"><p class="lbl">Menü</p><ul><li><a href="#top">Ana sayfa</a></li><li><a href="#projeler">Projeler</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#ozgecmis">Özgeçmiş</a></li><li><a href="#referanslar">Referanslar</a></li></ul></div>
+<div class="fcol"><p class="lbl">Bağlantılar</p><ul><li><a lang="en" href="https://github.com/omerrcann" target="_blank" rel="noopener">GitHub</a></li><li><a lang="en" href="https://www.linkedin.com/in/ömercan28" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:sarmercan6@gmail.com">E-posta</a></li></ul></div>
+</div>
+<p class="copy"><span>© 2026 Ömer Can Sarı</span><span>Veri · Yazılım · Yapay zeka</span></p>
+</div>
+</footer>
+
+<script src="site.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="hero3d.js"></script>
 <script>
 (function(){
-var root=document.documentElement,btn=document.getElementById('theme'),lbl=document.getElementById('tlabel');
-var mq=window.matchMedia('(prefers-color-scheme: dark)');
-function current(){var t=root.getAttribute('data-theme');return t||(mq.matches?'dark':'light')}
-function sync(){var m=current();root.setAttribute('data-mode',m);lbl.textContent=m==='dark'?'Açık tema':'Koyu tema'}
-try{var s=localStorage.getItem('ocs-theme');if(s==='light'||s==='dark')root.setAttribute('data-theme',s)}catch(e){}
-sync();mq.addEventListener&&mq.addEventListener('change',sync);
-btn.addEventListener('click',function(){var n=current()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('ocs-theme',n)}catch(e){}sync()});
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-var svg=document.getElementById('chart'),eq=document.getElementById('eq'),NS='http://www.w3.org/2000/svg';
-var W=600,H=240,P=28,pts=[];
+/* Piksel regresyon grafiği: 60x26 hücrelik ızgara */
+var svg=document.getElementById('chart'),eq=document.getElementById('eq');
+var C=10,X0=2,X1=59,YT=0,YB=23,pts=[],timer;
 function seed(){pts=[];var s=7;function r(){s=(s*9301+49297)%233280;return s/233280}
-for(var i=0;i<22;i++){var x=0.06+i*0.04+(r()-.5)*.03;pts.push([x,Math.min(.97,Math.max(.03,.15+x*.72+(r()-.5)*.28))])}}
-function sx(x){return P+x*(W-2*P)}function sy(y){return H-P-y*(H-2*P)}
+  for(var i=0;i<20;i++){var x=.04+i*.048+(r()-.5)*.03;pts.push([x,Math.min(.97,Math.max(.03,.12+x*.72+(r()-.5)*.3)),0])}}
+function col(x){return X0+Math.round(x*(X1-X0))}
+function row(y){return YB-Math.round(y*(YB-YT))}
 function fit(){var n=pts.length,mx=0,my=0;pts.forEach(function(p){mx+=p[0];my+=p[1]});mx/=n;my/=n;
-var a=0,b=0;pts.forEach(function(p){a+=(p[0]-mx)*(p[1]-my);b+=(p[0]-mx)*(p[0]-mx)});var m=b?a/b:0;return[m,my-m*mx]}
-function el(t,at){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);return e}
-function draw(first){
-svg.innerHTML='';
-for(var i=0;i<=4;i++){var g=P+i*(W-2*P)/4,h=P+i*(H-2*P)/4;
-svg.appendChild(el('line',{x1:g,y1:P,x2:g,y2:H-P,stroke:'var(--line)','stroke-width':1}));
-svg.appendChild(el('line',{x1:P,y1:h,x2:W-P,y2:h,stroke:'var(--line)','stroke-width':1}))}
-svg.appendChild(el('line',{x1:P,y1:H-P,x2:W-P,y2:H-P,stroke:'var(--ink)','stroke-width':2}));
-svg.appendChild(el('line',{x1:P,y1:P,x2:P,y2:H-P,stroke:'var(--ink)','stroke-width':2}));
-var f=fit(),m=f[0],c=f[1];
-var ln=el('line',{x1:sx(0),y1:sy(c),x2:sx(1),y2:sy(m+c),id:'fit'});
-if(!first){ln.style.animation='none';ln.style.strokeDashoffset=0}
-svg.appendChild(ln);
-pts.forEach(function(p,i){svg.appendChild(el('circle',{cx:sx(p[0]),cy:sy(p[1]),r:i>=22?6:4.5,fill:i>=22?'#F4B400':'var(--ink)',stroke:'var(--panel)','stroke-width':1.5}))});
-eq.textContent='y = '+m.toFixed(2)+'x '+(c<0?'− ':'+ ')+Math.abs(c).toFixed(2)+'   ·   n = '+pts.length}
-svg.addEventListener('click',function(e){var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
-var px=(x-P)/(W-2*P),py=(H-P-y)/(H-2*P);if(px<0||px>1||py<0||py>1)return;pts.push([px,py]);draw(false)});
-document.getElementById('reset').addEventListener('click',function(){seed();draw(false)});
-seed();draw(true);
+  var a=0,b=0;pts.forEach(function(p){a+=(p[0]-mx)*(p[1]-my);b+=(p[0]-mx)*(p[0]-mx)});var m=b?a/b:0;return[m,my-m*mx]}
+function cell(cx,cy,w,h,fill,extra){return '<rect x="'+cx*C+'" y="'+cy*C+'" width="'+w*C+'" height="'+h*C+'" fill="'+fill+'"'+(extra||'')+'/>'}
+function draw(animate){
+  clearTimeout(timer);
+  var f=fit(),m=f[0],c=f[1],h='';
+  h+='<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="2" height="2" fill="var(--line)"/></pattern></defs>';
+  h+='<rect x="'+X0*C+'" y="0" width="'+(X1-X0+1)*C+'" height="'+(YB+1)*C+'" fill="url(#dots)"/>';
+  h+=cell(1,0,1,25,'var(--muted)')+cell(1,24,59,1,'var(--muted)');
+  for(var t=0;t<=4;t++)h+=cell(X0+Math.round(t*(X1-X0)/4),25,1,1,'var(--muted)');
+  var line=[];
+  for(var k=X0;k<=X1;k++){var y=m*(k-X0)/(X1-X0)+c,r=row(y);if(r>=YT&&r<=YB)line.push(cell(k,r,1,1,'var(--accent)',' class="ln"'+(animate?' opacity="0"':'')))}
+  h+=line.join('');
+  pts.forEach(function(p){h+=cell(col(p[0])-.5,row(p[1])-.5,1.5,1.5,p[2]?'var(--peach)':'var(--ink)')});
+  svg.innerHTML=h;
+  eq.textContent='y = '+m.toFixed(2)+'x '+(c<0?'− ':'+ ')+Math.abs(c).toFixed(2)+' · n = '+pts.length;
+  if(animate){var cells=svg.querySelectorAll('.ln'),i=0;(function step(){if(i<cells.length){cells[i++].setAttribute('opacity','1');timer=setTimeout(step,22)}})()}
+}
+svg.addEventListener('click',function(e){var b=svg.getBoundingClientRect(),cx=(e.clientX-b.left)/b.width*600/C,cy=(e.clientY-b.top)/b.height*260/C;
+  var px=(cx-X0)/(X1-X0),py=(YB-cy)/(YB-YT);if(px<0||px>1||py<0||py>1)return;pts.push([px,py,1]);draw(false)});
+document.getElementById('reset').addEventListener('click',function(){seed();draw(!reduce)});
+seed();draw(!reduce);
 
-var links=[].slice.call(document.querySelectorAll('aside nav a'));
-var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-function spy(){var y=window.scrollY+window.innerHeight*.35,i=0;secs.forEach(function(s,k){if(s.offsetTop<=y)i=k});links.forEach(function(a,k){a.classList.toggle('on',k===i)})}
-window.addEventListener('scroll',spy,{passive:true});spy();
+/* Dikey kaydırmayla yatay kayan proje şeridi */
+var hs=document.getElementById('projeler'),track=document.getElementById('track');
+var bar=document.getElementById('hsBar'),num=document.getElementById('hsNum'),count=track.children.length;
+var mq=window.matchMedia('(max-width: 860px)'),dist=0,on=false;
+function layout(){
+  on=!mq.matches;
+  if(!on){hs.style.height='';track.style.transform='';return}
+  dist=Math.max(0,track.scrollWidth-window.innerWidth);
+  hs.style.height=(window.innerHeight+dist)+'px';
+  move();
+}
+function move(){
+  if(!on)return;
+  var r=hs.getBoundingClientRect(),span=hs.offsetHeight-window.innerHeight;
+  var p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+  track.style.transform='translate3d('+(-p*dist)+'px,0,0)';
+  bar.style.width=(p*100)+'%';
+  num.textContent=('0'+(Math.round(p*(count-1))+1)).slice(-2);
+}
+window.addEventListener('scroll',move,{passive:true});
+window.addEventListener('resize',layout);
+window.addEventListener('load',layout);
+layout();
 })();
 </script>
 </body>
